@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>SF19 Eval Bar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="" class="logo">
+        <div>
+          <div class="title">SF19 Eval Bar</div>
+          <div class="subtitle">Stockfish 19.0.2 WASM</div>
+        </div>
+      </div>
+      <label class="switch" title="Включить / выключить">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card" id="statusCard">
+      <div class="status-row">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Проверка движка...</span>
+      </div>
+      <div class="status-meta" id="statusMeta">—</div>
+    </section>
+
+    <button type="button" id="openReviewBtn" class="btn-primary">★ Анализ партии (как на Chess.com)</button>
+
+    <section class="section">
+      <label class="field-label">Версия движка</label>
+      <div class="segmented" id="flavorGroup">
+        <button type="button" class="seg-btn active" data-flavor="lite">
+          <strong>Lite</strong>
+          <span>Быстрый (~1.6 МБ, MT)</span>
+        </button>
+        <button type="button" class="seg-btn" data-flavor="full">
+          <strong>Full</strong>
+          <span>Макс. сила (~94 МБ)</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div>
+        <div class="field-row">
+          <label class="field-label" for="depth">Глубина</label>
+          <span class="field-value" id="depthValue">16</span>
+        </div>
+        <input type="range" id="depth" min="8" max="26" step="1" value="16">
+      </div>
+      <div>
+        <div class="field-row">
+          <label class="field-label" for="movetime">Лимит, мс</label>
+          <span class="field-value" id="movetimeValue">1200</span>
+        </div>
+        <input type="range" id="movetime" min="0" max="3000" step="200" value="1200">
+      </div>
+    </section>
+
+    <section class="section" id="threadsSection">
+      <div class="field-row">
+        <label class="field-label" for="threads">Потоки (Threads)</label>
+        <span class="field-value" id="threadsValue">2</span>
+      </div>
+      <input type="range" id="threads" min="1" max="8" step="1" value="2">
+      <div class="hint" id="threadsHint">Многопоточность активна для Lite и Full</div>
+    </section>
+
+    <section class="section grid-2">
+      <div>
+        <label class="field-label" for="hash">Хэш (МБ)</label>
+        <select id="hash">
+          <option value="32">32 МБ</option>
+          <option value="64" selected>64 МБ</option>
+          <option value="128">128 МБ</option>
+          <option value="256">256 МБ</option>
+        </select>
+      </div>
+      <div>
+        <div class="field-row">
+          <label class="field-label" for="barWidth">Ширина (px)</label>
+          <span class="field-value" id="barWidthValue">26</span>
+        </div>
+        <input type="range" id="barWidth" min="18" max="36" step="2" value="26">
+      </div>
+    </section>
+
+    <section class="section">
+      <label class="checkbox-row">
+        <input type="checkbox" id="showBestMove" checked>
+        <span>Подсвечивать лучший ход зелёным</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="showMoveBadges" checked>
+        <span>Значки оценки хода в реальном времени</span>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="showBestLine" checked>
+        <span>Показывать лучшую линию (PV) при наведении</span>
+      </label>
+    </section>
+
+    <button type="button" id="reloadBtn" class="btn-secondary">Перезагрузить движок</button>
+
+    <footer class="footer">
+      <span class="fp-dot"></span>
+      <span>Автопауза в активных партиях против человека (Fair Play). Работает при просмотре, анализе, разборе и против ботов.</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
